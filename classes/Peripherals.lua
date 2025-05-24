@@ -59,7 +59,7 @@ local function searchPeripherals()
                 _G.enableWireless = true
             end
         else
-            local successGetEnergyStored, errGetEnergyStored = pcall(function() peri.getEnergyStored() end)
+            local foundGetEnergy = peri.getEnergyStored or peri.getEnergy
             local isMekanism = periType == "inductionMatrix" 
                 or periType == "mekanismMachine" 
                 or periType == "Induction Matrix" 
@@ -72,7 +72,7 @@ local function searchPeripherals()
 
             local isThermalExpansion = periType == "thermalexpansion:storage_cell" or periType == "enderio:tile_cap_bank"
             local isDraconicEvolution = periType == "draconicevolution:energy_pylon"
-            local isBase = (not isMekanism and not isThermalExpansion and not isDraconicEvolution) and successGetEnergyStored
+            local isBase = (not isMekanism and not isThermalExpansion and not isDraconicEvolution) and foundGetEnergy
 
             if isBase then
                 --Capacitorbank / Energycell / Energy Core

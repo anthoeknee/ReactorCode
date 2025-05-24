@@ -9,9 +9,15 @@ local EnergyStorage = {
     type = "",
     
     energy = function(self)
+        if self.id.getEnergy then
+            return self.id.getEnergy()
+        end
         return self.id.getEnergyStored()
     end,
     capacity = function(self)
+        if self.id.getEnergyCapacity then
+            return self.id.getEnergyCapacity()
+        end
         return self.id.getMaxEnergyStored()
     end,
     percentage = function(self)
