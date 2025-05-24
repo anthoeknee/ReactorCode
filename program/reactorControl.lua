@@ -180,13 +180,14 @@ end
 --Returns the current energy level (reactor)
 function getEnergyR()
     local en = 0
+    local cap = 0
 
     for i = 0, amountReactors, 1 do
         en = en + reactors[i]:energy()
+        cap = cap + reactors[i]:capacity()
     end
 
-    local enMax = 10000000 * (amountReactors + 1)
-    return math.floor(en / enMax * 100)
+    return math.floor(en / cap * 100)
 end
 
 
