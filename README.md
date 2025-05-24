@@ -47,6 +47,7 @@ The following list shows the features of the program:
 
 - @MPThLee Added Support for New Class name of Induction Port in Mekanism
 - @Sxigames for the Portuguese (Brazil) translation file
+- @KindarConrath for fixes to functions to make it work with the newer computer craft tweaked.
 - DISCORD: seigneurghost for the French translation file
 - DISCORD: phxnkyhouse for Polish translation file.
 - All the people who report bugs and test develop on Discord
