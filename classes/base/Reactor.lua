@@ -20,6 +20,12 @@ local Reactor = {
     energy = function(self)
         return self.id.getEnergyStored()
     end,
+    capacity = function(self)
+        if self.id.getEnergyCapacity then
+            return self.id.getEnergyCapacity()
+        end
+        return 10000000
+    end,
     fuelTemp = function(self)
         return self.id.getFuelTemperature()
     end,
