@@ -171,7 +171,7 @@ function startManualMode()
     createManualButtons()
 
     --Sets all turbine flow rates to maximum (if set different in auto mode)
-    for i = 0, #t do
+    for i = 0, amountTurbines, 1 do
         turbines[i]:setSteamIn(targetSteam)
     end
 
@@ -393,7 +393,7 @@ end
 function toggleAllTurbines()
     page:rename("aTurbinesOn", aTOff, true)
     local onOff
-    if turbines[0].active() then
+    if turbines[0]:active() then
         onOff = "off"
     else
         onOff = "on"
@@ -420,7 +420,7 @@ end
 --Toggles all turbine coils (and buttons)
 function toggleAllCoils()
     local coilsOnOff
-    if turbines[0].coilsEngaged() then
+    if turbines[0]:coilsEngaged() then
         coilsOnOff = "off"
     else
         coilsOnOff = "on"
@@ -950,7 +950,7 @@ function createManualButtons()
         24,
         13
     )
-    if turbines[currStat].active() then
+    if turbines[currStat]:active() then
         page:rename("turbineOn", tOn, true)
         page:toggleButton("turbineOn")
     else
@@ -968,7 +968,7 @@ function createManualButtons()
         13,
         15
     )
-    if turbines[currStat].coilsEngaged() then
+    if turbines[currStat]:coilsEngaged() then
         page:rename("coilsOn", cOn, true)
     else
         page:rename("coilsOn", cOff, true)
@@ -1213,19 +1213,19 @@ function printStatsMan(turbine)
     end
 
     --On/Off buttons
-    if turbines[currStat].active() and not page.buttonList["turbineOn"].active then
+    if turbines[currStat]:active() and not page.buttonList["turbineOn"].active then
         page:rename("turbineOn", tOn, true)
         page:toggleButton("turbineOn")
     end
-    if not turbines[currStat].active() and page.buttonList["turbineOn"].active then
+    if not turbines[currStat]:active() and page.buttonList["turbineOn"].active then
         page:rename("turbineOn", tOff, true)
         page:toggleButton("turbineOn")
     end
-    if turbines[currStat].coilsEngaged() and not page.buttonList["coilsOn"].active then
+    if turbines[currStat]:coilsEngaged() and not page.buttonList["coilsOn"].active then
         page:rename("coilsOn", cOn, true)
         page:toggleButton("coilsOn")
     end
-    if not turbines[currStat].coilsEngaged() and page.buttonList["coilsOn"].active then
+    if not turbines[currStat]:coilsEngaged() and page.buttonList["coilsOn"].active then
         page:rename("coilsOn", cOff, true)
         page:toggleButton("coilsOn")
     end
