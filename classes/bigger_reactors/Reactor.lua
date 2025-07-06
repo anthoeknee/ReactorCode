@@ -20,6 +20,9 @@ local BiggerReactor = {
     energy = function(self)
         return self.id.battery().stored()
     end,
+    capacity = function(self)
+        return self.id.battery().capacity()
+    end,
     fuelTemp = function(self)
         return self.id.fuelTemperature()
     end,
