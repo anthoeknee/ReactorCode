@@ -879,14 +879,12 @@ function createAllButtons()
             37
         )
     else
-        local xStart = 32
-        local xEnd = _G.monitorSizeX - 7;
-        local columnsLimit = math.floor((xEnd -xStart) / 7) + 1
-        local rowLimit = (_G.monitorSizeY - 4) / 2
-        local currentColumn = 0
-        local currentRow = 0
-        debugOutput("Column Limit: " ..columnsLimit .. " Based off of ((".. xStart .. " - " ..xEnd.. ") /7) +1")
-            
+        local x1 = 40
+        local x2 = 47
+        local x3 = 54
+        local x4 = 61
+        local y = 4
+    
         --Turbine buttons
         for i = 0, amountTurbines, 1 do
             local x = xStart + (currentColumn * 7)
@@ -905,17 +903,6 @@ function createAllButtons()
             elseif overallMode == "manual" then                
                 page:add("#" .. (i + 1), function() printStatsMan(i) end, x, y, x + 5, y)
             end --mode
-
-            
-            ::continue_loop:: -- Label to jump to
-            currentColumn = currentColumn + 1
-
-            if currentColumn >= columnsLimit then
-                debugOutput("next row: currentColumn -> "..currentColumn.. " limit -> "..columnsLimit)
-            
-                currentRow = currentRow + 1
-                currentColumn = 0
-            end
         end --for
     
         --Other buttons
