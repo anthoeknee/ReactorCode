@@ -11,13 +11,14 @@ _G.capacitors = {} --Energy Storage
 _G.turbines = {} --Turbines
 _G.wirelessModem = "" --wirelessModem
 _G.enableWireless = false
+_G.monitorSizeX = 0
+_G.monitorSizeY = 0
 
 --Total count of all turbines
 _G.amountTurbines = 0
 _G.amountMonitors = 0
 _G.amountCapacitors = 0
 _G.amountReactors = 0
-_G.smallMonitor = 1
 
 local function searchPeripherals()
     local peripheralList = peripheral.getNames()
@@ -126,19 +127,14 @@ function _G.checkPeripherals()
     
     --Monitor too small
     local monX,monY = controlMonitor.getSize()
-    
+    _G.monitorSizeX = monX
+    _G.monitorSizeY = monY
+
     if amountReactors < 1 then           
         -- do no check monitor is controlled by user for wireless stats 
-    elseif amountTurbines < 33 then
-        _G.smallMonitor = 1
-        if monX < 71 or monY < 26 then
-            local messageOut = string.gsub(string.gsub(_G.language:getText("monitorSize"), "8","7"),"6","4")
-            controlMonitor.write(messageOut)
-            error(messageOut)
-        end
     else
-        _G.smallMonitor = 0
-        if monX < 82 or monY < 40 then
+        debugOutput("Monitor Size is  x -> " ..monX.. " y-> "..monY)
+        if _G.monitorSizeX < 70 or _G.monitorSizeY < 26 then
             local messageOut = _G.language:getText("monitorSize");
             controlMonitor.write(messageOut)
             error(messageOut)
@@ -146,9 +142,7 @@ function _G.checkPeripherals()
     end
 end
 
-
 function _G.initPeripherals()
     searchPeripherals()
     _G.checkPeripherals()
 end
-

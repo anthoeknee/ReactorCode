@@ -1,5 +1,5 @@
 function formatNumberComma(number)
-    local finalOutput =  format_int(number)
+    local finalOutput =  format_int(roundToHundredth(number))
    
     return finalOutput
 end
@@ -30,4 +30,31 @@ function format_int(number)
   -- reverse the int-string back remove an optional comma and put the 
   -- optional minus and fractional part back
   return minus .. int:reverse():gsub("^%p", "") .. fraction
+end
+
+function roundToHundredth(num)
+    return math.floor(num * 100 + 0.5) / 100
+end
+
+function tightenRFNumber(rfNumber)
+  local production = rfNumber
+  local valueString = "RF"
+
+  if production > 1000000000000 then
+      production = production/1000000000000
+      valueString = "TRF"
+  elseif production > 1000000000 then
+      production = production/1000000000
+      valueString = "GRF"
+  elseif production > 1000000 then
+      production = production/1000000
+      valueString = "MRF"
+  elseif production > 1000 then
+      production = production/1000
+      valueString = "KRF"
+  else
+      valueString = "RF"
+  end
+  
+  return production, valueString
 end
