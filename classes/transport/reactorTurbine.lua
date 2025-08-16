@@ -21,7 +21,7 @@ local Turbine = {
 }
 
 function _G.newReactorTurbineMessage(turbineCount)
-    debugOutput("Creating new ReactorOnlyMessage Class")
+    --debugOutput("Creating new ReactorOnlyMessage Class")
 
     local reactorTurbine = {}
     setmetatable(reactorTurbine,{__index = ReactorTurbineMessage})
