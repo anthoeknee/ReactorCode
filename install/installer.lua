@@ -290,7 +290,7 @@ if not update then
   print(selectedLang:getText("installerOutroLineFour"))
   print()
   print("SeekerOfHonjo")
-  print("(c) 2021")
+  print("(c) 2025")
 
   local x,y = term.getSize()
   term.setTextColor(colors.yellow)

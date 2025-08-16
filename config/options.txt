@@ -9,7 +9,7 @@
   reactorOnAt = 50,
   targetSteam = 2000,
   turbineTargetSpeed = 1780,
-  version = "2.17-release",
+  version = "2.20-release",
   textColor = 1,
   program = "turbine",
   turbineOnOff = "off",
