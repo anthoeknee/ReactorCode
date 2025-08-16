@@ -1,5 +1,5 @@
 -- Reactor / Turbine Control
--- (c) 2021 SeekerOfHonjo
+-- (c) 2025 SeekerOfHonjo
 -- Version 2.0
 
 local BiggerReactor = {

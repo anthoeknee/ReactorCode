@@ -233,7 +233,7 @@ end
 function getEnergyPer()
     local en = getEnergy()
     local enMax = getEnergyMax()
-    print(en .. " of " .. enMax)
+    --print(en .. " of " .. enMax)
     local enPer = math.floor(en / enMax * 100)
     return enPer
 end
@@ -464,7 +464,7 @@ function findOptimalFuelRodLevel()
         controlMonitor.setTextColor(textColor)
         controlMonitor.clear()
 
-        print("TargetSteam: " .. targetSteamOutput)
+        --print("TargetSteam: " .. targetSteamOutput)
 
         controlMonitor.setCursorPos(1, 1)
         controlMonitor.write(_G.language:getText("findingOptimalFuelRodLevel"))
@@ -586,7 +586,7 @@ function getTo99c()
 
     --Disables reactor and enables all turbines
     allReactorsOff()
-    allTurbinesOn()
+    allTurbinesOn()   
 
     --Temperature variables
     local fTemp = avgCoreTemp()
@@ -879,42 +879,43 @@ function createAllButtons()
             37
         )
     else
-        local x1 = 40
-        local x2 = 47
-        local x3 = 54
-        local x4 = 61
-        local y = 4
-    
+        local xStart = 32
+        local xEnd = _G.monitorSizeX - 7;
+        local columnsLimit = math.floor((xEnd -xStart) / 7) + 1
+        local rowLimit = (_G.monitorSizeY - 4) / 2
+        local currentColumn = 0
+        local currentRow = 0
+        --debugOutput("Column Limit: " ..columnsLimit .. " Based off of ((".. xStart .. " - " ..xEnd.. ") /7) +1")
+            
         --Turbine buttons
         for i = 0, amountTurbines, 1 do
-            if overallMode == "auto" then
-                if i <= 7 then
-                    page:add("#" .. (i + 1), function() printStatsAuto(i) end, x1, y, x1 + 5, y)
-                elseif (i > 7 and i <= 15) then
-                    page:add("#" .. (i + 1), function() printStatsAuto(i) end, x2, y, x2 + 5, y)
-                elseif (i > 15 and i <= 23) then
-                    page:add("#" .. (i + 1), function() printStatsAuto(i) end, x3, y, x3 + 5, y)
-                elseif i > 23 then
-                    page:add("#" .. (i + 1), function() printStatsAuto(i) end, x4, y, x4 + 5, y)
-                end
-                if (i == 7 or i == 15 or i == 23) then y = 4
-                else y = y + 2
-                end
-    
-            elseif overallMode == "manual" then
-                if i <= 7 then
-                    page:add("#" .. (i + 1), function() printStatsMan(i) end, x1, y, x1 + 5, y)
-                elseif (i > 7 and i <= 15) then
-                    page:add("#" .. (i + 1), function() printStatsMan(i) end, x2, y, x2 + 5, y)
-                elseif (i > 15 and i <= 23) then
-                    page:add("#" .. (i + 1), function() printStatsMan(i) end, x3, y, x3 + 5, y)
-                elseif i > 23 then
-                    page:add("#" .. (i + 1), function() printStatsMan(i) end, x4, y, x4 + 5, y)
-                end
-                if (i == 7 or i == 15 or i == 23) then y = 4
-                else y = y + 2
-                end
+            local x = xStart + (currentColumn * 7)
+            local y = 4 + (currentRow * 2)
+
+            if i < 6 then
+                debugOutput("new turbine Button (:".. (i).."): col-> "..currentColumn.." x -> "..x.. " y-> "..y)
+            end
+
+            if x+5 > _G.monitorSizeX or y > _G.monitorSizeY then
+                goto continue_loop
+            end
+
+            if overallMode == "auto" then           
+                page:add("#" .. (i + 1), function() printStatsAuto(i) end, x, y, x + 5, y)
+            elseif overallMode == "manual" then                
+                page:add("#" .. (i + 1), function() printStatsMan(i) end, x, y, x + 5, y)
             end --mode
+
+            
+            ::continue_loop:: -- Label to jump to
+            currentColumn = currentColumn + 1
+
+            if currentColumn >= columnsLimit then
+                --debugOutput("next row: currentColumn -> "..currentColumn.. " limit -> "..columnsLimit)
+            
+                currentRow = currentRow + 1
+                currentColumn = 0
+            end
         end --for
     
         --Other buttons
@@ -1069,9 +1070,13 @@ function printStatsAuto(turbine)
     controlMonitor.setBackgroundColor(tonumber(backgroundColor))
 
     controlMonitor.setCursorPos(2, 5)
-
-    controlMonitor.write(_G.language:getText("rfProduction") .. (input.formatNumberComma(data.rfProduced)) .. " KRF/t      ")
-
+    
+    local production, productionString = input.tightenRFNumber(data.rfProduced)
+    
+    controlMonitor.write(
+        _G.language:getText("rfProduction")..
+            (input.formatNumberComma(production)) .. " "..productionString .."/t")
+    
     --Reactor status (on/off)
     controlMonitor.setCursorPos(2, 7)
 
@@ -1097,7 +1102,12 @@ function printStatsAuto(turbine)
     controlMonitor.setCursorPos(2, 10)
     controlMonitor.write(_G.language:getText("wordSteam")..": " .. (input.formatNumberComma(data.steam)) .. "B/t    ")
     controlMonitor.setCursorPos(2, 11)
-    controlMonitor.write(_G.language:getText("wordEfficiency")..": " .. (input.formatNumberComma(data.efficiency)) .. " KRF/mb       ")
+    
+    local production, productionString = input.tightenRFNumber(data.rfProduced)
+    controlMonitor.write(
+        _G.language:getText("rfProduction")..
+            (input.formatNumberComma(data.efficiency)) .. " "..productionString .."/mb")
+    
     controlMonitor.setCursorPos(30, 2)
     controlMonitor.write(_G.language:getText("wordTurbines")..": " .. (amountTurbines + 1) .. "  ")
     controlMonitor.setCursorPos(2, 13)
@@ -1125,19 +1135,22 @@ function printStatsAuto(turbine)
     controlMonitor.write(_G.language:getText("turbineSpeed")..": ")
     controlMonitor.write((input.formatNumberComma(math.floor(turbines[turbine]:rotorSpeed()))) .. " RPM    ")
     controlMonitor.setCursorPos(2, 16)
+
+    local production, productionString = input.tightenRFNumber(turbines[turbine]:energyProduction())
     controlMonitor.write(
         _G.language:getText("rfProduction")..
-            (input.formatNumberComma(math.floor(turbines[turbine]:energyProduction()/1000))) .. " KRF/t           "
-    )
+            (input.formatNumberComma(production)) .. " "..productionString .."/t")
 
     --Internal buffer of the turbine
     controlMonitor.setCursorPos(2, 17)
 
     controlMonitor.write(_G.language:getText("internalEnergy"))
-    controlMonitor.write(input.formatNumberComma(math.floor(getTurbineEnergy(turbine))) .. " RF          ")
+    local production, productionString = input.tightenRFNumber(getTurbineEnergy(turbine))
+    
+    controlMonitor.write(input.formatNumberComma(math.floor(production)) .. " " .. productionString)
 
     --prints the current program version
-    controlMonitor.setCursorPos(2, 39)
+    controlMonitor.setCursorPos(2, _G.monitorSizeY - 1)
     controlMonitor.write(_G.language:getText("wordVersion").." " .. version)
 
     --refreshes the last turbine id
@@ -1260,7 +1273,13 @@ function printStatsMan(turbine)
 
     --Other status informations
     controlMonitor.setCursorPos(2, 5)
-    controlMonitor.write(_G.language:getText("rfProduction") .. (input.formatNumberComma(math.floor(rfGen/1000))) .. " KRF/t      ")
+    
+    local production, productionString = input.tightenRFNumber(turbines[turbine]:energyProduction())
+    
+    controlMonitor.write(
+        _G.language:getText("rfProduction")..
+            (input.formatNumberComma(production)) .. " "..productionString .."/t")
+    
     controlMonitor.setCursorPos(2, 7)
     local fuelCons = tostring(getFuelUsed())
     local fuelCons2 = string.sub(fuelCons, 0, 4)
@@ -1282,7 +1301,7 @@ function printStatsMan(turbine)
     controlMonitor.write(_G.language:getText("wordTurbines")..": " .. (amountTurbines + 1) .. "  ")
 
     --prints the current program version
-    controlMonitor.setCursorPos(2, 39)
+    controlMonitor.setCursorPos(2, _G.monitorSizeY - 1)
     controlMonitor.write(_G.language:getText("wordVersion").." " .. version)
 
     --refreshes the last turbine id
