@@ -897,17 +897,16 @@ function createAllButtons()
             end
 
             if x+5 > _G.monitorSizeX or y > _G.monitorSizeY then
-                goto continue_loop
+                --do nothing
+            else       
+                --add buttons           
+                if overallMode == "auto" then           
+                    page:add("#" .. (i + 1), function() printStatsAuto(i) end, x, y, x + 5, y)
+                elseif overallMode == "manual" then                
+                    page:add("#" .. (i + 1), function() printStatsMan(i) end, x, y, x + 5, y)
+                end --mode
             end
 
-            if overallMode == "auto" then           
-                page:add("#" .. (i + 1), function() printStatsAuto(i) end, x, y, x + 5, y)
-            elseif overallMode == "manual" then                
-                page:add("#" .. (i + 1), function() printStatsMan(i) end, x, y, x + 5, y)
-            end --mode
-
-            
-            ::continue_loop:: -- Label to jump to
             currentColumn = currentColumn + 1
 
             if currentColumn >= columnsLimit then
