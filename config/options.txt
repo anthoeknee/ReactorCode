@@ -1,5 +1,5 @@
 {
-  mainMenu = false,
+  mainMenu = true,
   rodLevel = 0,
   skipControlRodCheck = true,
   targetSpeed = 2000,
