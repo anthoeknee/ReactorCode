@@ -15,10 +15,14 @@ local EnergyStorage = {
         return self.id.getEnergyStored()
     end,
     capacity = function(self)
-        if self.id.getEnergyCapacity then
-            return self.id.getEnergyCapacity()
+        local max = (self.id.getMaxEnergyStored ~= nil) and self.id.getMaxEnergyStored() or 0
+        local cap = (self.id.getEnergyCapacity ~= nil) and self.id.getEnergyCapacity() or 0
+
+        if max > cap then
+            return max
+        else
+            return cap
         end
-        return self.id.getMaxEnergyStored()
     end,
     percentage = function(self)
         return math.floor(self:energy()/self:capacity()*100)
